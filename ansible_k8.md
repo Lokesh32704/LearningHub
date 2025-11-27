@@ -18,7 +18,7 @@ cd /mnt/e/devsprint7/LearnHub
 
 Build Docker images for Kubernetes:
 docker build -t learnhub-backend:latest ./backend
-docker build -t learnhub-frontend:latest --build-arg VITE_BACKEND_URL=http://localhost:5000/api/v1 ./frontend
+docker build -t learnhub-frontend:latest --build-arg VITE_BACKEND_URL=http://localhost:8080 ./frontend
 
 Run the Ansible playbook (this applies the Kubernetes yaml files):
 Ensure you are in the project root
@@ -31,7 +31,7 @@ kubectl get services
 
 To access the project in browser:
 Frontend: http://localhost:5173
-Backend API: http://localhost:5000
+Backend API: http://localhost:8080
 
 To stop your Kubernetes deployment:
 kubectl delete -f ./k8s

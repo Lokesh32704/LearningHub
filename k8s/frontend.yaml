@@ -33,4 +33,4 @@ spec:
             - containerPort: 80
           env:
             - name: VITE_BACKEND_URL
-              value: http://localhost:5000/api/v1
+              value: http://localhost:8080

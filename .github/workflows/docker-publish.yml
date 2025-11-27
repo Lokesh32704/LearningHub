@@ -36,5 +36,5 @@ jobs:
           file: ./frontend/Dockerfile
           push: true
           build-args: |
-            VITE_BACKEND_URL=http://localhost:5000/api/v1
+            VITE_BACKEND_URL=http://localhost:8080
           tags: ${{ secrets.DOCKER_USERNAME }}/learnhub-frontend:latest

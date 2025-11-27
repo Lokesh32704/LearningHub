@@ -3,22 +3,16 @@ Open Docker Desktop -> go to Settings -> Kubernetes -> turn on “Enable Kuberne
 
 Install Ansible and dependencies inside WSL Ubuntu:
 
-Open Ubuntu (WSL).
+Open Ubuntu (WSL):
+wsl -d ubuntu
 
 Run these commands:
-sudo apt update
-sudo apt install -y ansible python3-pip python3-venv
-python3 -m venv ~/ansible-env
 source ~/ansible-env/bin/activate
-pip install kubernetes
-ansible-galaxy collection install kubernetes.core
 
-Navigate to your project inside WSL:
-cd /mnt/e/devsprint7/LearnHub
-
+(in normal command prompt)
 Build Docker images for Kubernetes:
 docker build -t learnhub-backend:latest ./backend
-docker build -t learnhub-frontend:latest --build-arg VITE_BACKEND_URL=http://localhost:5000/api/v1 ./frontend
+docker build -t learnhub-frontend:latest --build-arg VITE_BACKEND_URL=http://localhost:8080 ./frontend
 
 Run the Ansible playbook (this applies the Kubernetes yaml files):
 Ensure you are in the project root
@@ -31,7 +25,7 @@ kubectl get services
 
 To access the project in browser:
 Frontend: http://localhost:5173
-Backend API: http://localhost:5000
+Backend API: http://localhost:8080
 
 To stop your Kubernetes deployment:
 kubectl delete -f ./k8s
@@ -78,12 +72,8 @@ To push docker images to docker hub using github actions:
    - DOCKER_USERNAME: lokesh0306
    - DOCKER_PASSWORD: Lokesh@0306
 
-git init
-git add .
-git remote add origin https://github.com/Lokesh32704/LearningHub.git
-git branch -M main
-git push -u origin main
 
+git push
 
 after the action gets success, it will push the docker images to docker hub
 https://hub.docker.com/u/lokesh0306

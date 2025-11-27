@@ -7,8 +7,8 @@ spec:
     app: backend
   ports:
     - protocol: TCP
-      port: 5000
-      targetPort: 5000
+      port: 8080
+      targetPort: 8080
   type: LoadBalancer
 ---
 apiVersion: apps/v1
@@ -30,7 +30,7 @@ spec:
           image: learnhub-backend:latest
           imagePullPolicy: Never
           ports:
-            - containerPort: 5000
+            - containerPort: 8080
           env:
             - name: SPRING_DATASOURCE_URL
               value: jdbc:mysql://mysql:3306/learnhub?createDatabaseIfNotExist=true

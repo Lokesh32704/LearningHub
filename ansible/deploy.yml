@@ -34,4 +34,4 @@
       debug:
         msg:
           - "Frontend Application URL: http://localhost:5173"
-          - "Backend API URL: http://localhost:5000"
+          - "Backend API URL: http://localhost:8080"
