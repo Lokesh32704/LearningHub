@@ -1,0 +1,37 @@
+---
+- name: Deploy Application to Kubernetes
+  hosts: local
+  gather_facts: false
+  tasks:
+    - name: Apply MySQL Manifest
+      kubernetes.core.k8s:
+        state: present
+        src: ../k8s/mysql.yaml
+        namespace: default
+
+    - name: Apply Backend Manifest
+      kubernetes.core.k8s:
+        state: present
+        src: ../k8s/backend.yaml
+        namespace: default
+
+    - name: Apply Frontend Manifest
+      kubernetes.core.k8s:
+        state: present
+        src: ../k8s/frontend.yaml
+        namespace: default
+
+    - name: Verify Pods are Running
+      command: kubectl get pods
+      register: pod_status
+      changed_when: false
+
+    - name: Show Pod Status
+      debug:
+        var: pod_status.stdout_lines
+
+    - name: Display Application URLs
+      debug:
+        msg:
+          - "Frontend Application URL: http://localhost:5173"
+          - "Backend API URL: http://localhost:5000"
